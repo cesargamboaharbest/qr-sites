@@ -34,6 +34,7 @@ router.get('/:slug', async (req, res) => {
       currency: business.currency,
       ordering: business.ordering,
       twoColumns: business.twoColumns,
+      christmas: !business.ordering && business.christmas,
       categoryOrder: business.categoryOrder,
       // Sold-out products are included so the menu can show them grayed out
       products: business.products.map(({ _id, name, description, category, price, available, seasonal, imageUrl }) => ({

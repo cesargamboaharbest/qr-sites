@@ -14,8 +14,10 @@ import BoutiqueTheme from './BoutiqueTheme.jsx'
 import DashiTheme from './DashiTheme.jsx'
 import SoleadoTheme from './SoleadoTheme.jsx'
 
+// `christmas`: the Menu draws the "Agregar estilo navideño" decorations
+// (Business.christmas); the option is only offered for these themes
 export const THEMES = {
-  kura: { Menu: KuraTheme },
+  kura: { Menu: KuraTheme, christmas: true },
   tea: { Menu: TeaTheme },
   boutique: { Menu: BoutiqueTheme },
   dashi: { Menu: DashiTheme },

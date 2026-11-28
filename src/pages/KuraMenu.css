@@ -302,6 +302,51 @@
   color: var(--paper);
 }
 
+/* ---------- "Agregar estilo navideño" (Business.christmas) ---------- */
+.is-christmas .kura-seasonal-card {
+  overflow: hidden;
+  padding-top: 4.5rem;
+}
+
+.kura-garland {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+}
+
+.kura-bulb {
+  fill: var(--c);
+  filter: drop-shadow(0 0 4px var(--c));
+  animation: kura-bulb-cycle 3s steps(1) infinite;
+  animation-delay: calc(var(--k) * -1s);
+}
+
+@keyframes kura-bulb-cycle {
+  0% { fill: #d63c40; }
+  33% { fill: #f0c14b; }
+  66% { fill: #fbf6e4; }
+}
+
+/* Sized in em so it follows the ribbon's font size (smaller in two columns) */
+.kura-bow {
+  position: absolute;
+  top: -0.5em;
+  left: -0.85em;
+  z-index: 1;
+  width: 1.3em;
+  transform: rotate(-14deg);
+  filter: drop-shadow(0 2px 2px rgba(43, 42, 38, 0.35));
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kura-bulb {
+    animation: none;
+  }
+}
+
 /* ---------- Sides ---------- */
 .kura-sides {
   margin-top: 1.25rem;

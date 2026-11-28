@@ -4,7 +4,7 @@ import { errorMessage, t } from '../../i18n/index.js'
 import { getTheme } from '../../themes/index.js'
 import { useAuth } from '../../auth/AuthContext.jsx'
 import PreviewFrame from '../../components/PreviewFrame.jsx'
-import TwoColumnsToggle from '../../components/TwoColumnsToggle.jsx'
+import MenuOptionToggle from '../../components/MenuOptionToggle.jsx'
 import { CartMenu } from '../PublicMenuPage.jsx'
 
 // Size the menu is laid out at in "computer" mode, scaled down to fit
@@ -125,7 +125,10 @@ export default function PreviewTab() {
       <section className="card stack">
         <h2>{t('preview.settings')}</h2>
         <MessageForm business={business} mutate={mutate} />
-        {!business.ordering && <TwoColumnsToggle business={business} mutate={mutate} />}
+        {!business.ordering && <MenuOptionToggle business={business} mutate={mutate} option="twoColumns" />}
+        {!business.ordering && theme.christmas && (
+          <MenuOptionToggle business={business} mutate={mutate} option="christmas" />
+        )}
       </section>
 
       <section className="card">
