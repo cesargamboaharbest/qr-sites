@@ -303,6 +303,39 @@
 }
 
 /* ---------- "Agregar estilo navideño" (Business.christmas) ---------- */
+/* String of colour-cycling lights across the top of each seasonal card */
+.is-christmas .kura-seasonal-card {
+  overflow: hidden;
+  padding-top: 4.5rem;
+}
+
+.kura-garland {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+}
+
+.kura-bulb {
+  fill: var(--c);
+  filter: drop-shadow(0 0 4px var(--c));
+  animation: kura-bulb-cycle 3s steps(1) infinite;
+  animation-delay: calc(var(--k) * -1s);
+}
+
+@keyframes kura-bulb-cycle {
+  0% { fill: #d63c40; }
+  33% { fill: #f0c14b; }
+  66% { fill: #fbf6e4; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kura-bulb {
+    animation: none;
+  }
+}
+
 /* A Santa hat on each ribbon's corner, sized in em so it follows the ribbon's
    font size (smaller in two columns) */
 .kura-santa-hat {
