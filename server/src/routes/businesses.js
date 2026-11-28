@@ -113,7 +113,7 @@ router.get('/:id', async (req, res) => {
 
 router.patch('/:id', async (req, res) => {
   const business = await loadOwned(req)
-  const fields = pick(req.body, ['name', 'description', 'currency', 'published', 'twoColumns'])
+  const fields = pick(req.body, ['name', 'description', 'currency', 'published', 'twoColumns', 'christmas'])
   if (req.body?.slug !== undefined) {
     fields.slug = slugify(req.body.slug)
     validateSlug(fields.slug)
@@ -123,6 +123,7 @@ router.patch('/:id', async (req, res) => {
     throw new HttpError(400, 'NO_PRODUCTS')
   }
   if (fields.twoColumns !== undefined) fields.twoColumns = Boolean(fields.twoColumns)
+  if (fields.christmas !== undefined) fields.christmas = Boolean(fields.christmas)
   if (req.body?.categoryOrder !== undefined) fields.categoryOrder = parseCategoryOrder(req.body.categoryOrder)
   if (req.body?.ordersLocation !== undefined) {
     fields.ordersLocation = matchLocation(business.tables, req.body.ordersLocation)

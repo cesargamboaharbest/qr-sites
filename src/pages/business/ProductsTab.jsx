@@ -7,7 +7,7 @@ import { getTheme } from '../../themes/index.js'
 import { useAuth } from '../../auth/AuthContext.jsx'
 import PreviewFrame from '../../components/PreviewFrame.jsx'
 import ImageField from '../../components/ImageField.jsx'
-import TwoColumnsToggle from '../../components/TwoColumnsToggle.jsx'
+import MenuOptionToggle from '../../components/MenuOptionToggle.jsx'
 import { PLACEHOLDER_IMAGE } from '../../utils/products.js'
 
 const EMPTY_PRODUCT = { name: '', category: '', price: '', description: '', imageUrl: '', seasonal: false }
@@ -366,7 +366,7 @@ export default function ProductsTab() {
 
   // Menus without a cart get a live preview of the public page, styled with
   // the owner's theme (top navigation), sold-out products grayed out
-  const { Menu } = getTheme(user.theme)
+  const { Menu, christmas } = getTheme(user.theme)
 
   return (
     <div className="products-layout">
@@ -374,7 +374,8 @@ export default function ProductsTab() {
       <aside className="menu-preview" aria-label={t('products.preview')}>
         <h2>{t('products.preview')}</h2>
         <p className="muted">{t('products.previewHint')}</p>
-        <TwoColumnsToggle business={business} mutate={mutate} />
+        <MenuOptionToggle business={business} mutate={mutate} option="twoColumns" />
+        {christmas && <MenuOptionToggle business={business} mutate={mutate} option="christmas" />}
         <PreviewFrame title={t('products.preview')} className="menu-preview-frame">
           <Menu business={business} />
         </PreviewFrame>
