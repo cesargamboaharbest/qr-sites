@@ -57,7 +57,8 @@ const businessSchema = new mongoose.Schema(
     // phones) so long menus need less scrolling
     twoColumns: { type: Boolean, default: false },
     // Menus without a cart: "Agregar estilo navideño" — Christmas lights on the
-    // seasonal cards and a bow on each section (themes that support it)
+    // seasonal cards, a Santa hat or ornaments on each section (themes that
+    // support it)
     christmas: { type: Boolean, default: false },
     // Order of the categories (sections) on the menu, by name. Categories not
     // listed keep the order in which they first appear, after the listed ones
