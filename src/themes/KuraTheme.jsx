@@ -23,38 +23,8 @@ function MenuItem({ product, currency, renderAction }) {
   )
 }
 
-// ---------- "Agregar estilo navideño" (Business.christmas) ----------
-const GARLAND_WIRE = 'M0 6 Q75 40 150 10 Q225 40 300 10 Q375 40 450 10 Q525 40 600 6'
-const BULB_POINTS = [
-  [37, 19], [75, 24], [112, 21], [187, 21], [225, 25], [262, 21],
-  [337, 21], [375, 25], [412, 21], [487, 21], [525, 24], [562, 19],
-]
-const BULB_COLORS = ['#d63c40', '#f0c14b', '#fbf6e4']
-
-// A string of lights across the top of a seasonal card, cycling colours
-function Garland() {
-  return (
-    <svg className="kura-garland" viewBox="0 0 600 60" aria-hidden="true" focusable="false">
-      <path d={GARLAND_WIRE} fill="none" stroke="#2c3a17" strokeWidth="11" strokeLinecap="round" />
-      <path d={GARLAND_WIRE} fill="none" stroke="#45632a" strokeWidth="6" strokeDasharray="2 5" />
-      {BULB_POINTS.map(([x, y], i) => (
-        <g key={x}>
-          <rect x={x - 3} y={y} width="6" height="5" rx="1" fill="#2a2a20" />
-          <ellipse
-            className="kura-bulb"
-            style={{ '--i': i, '--k': i % 3, '--c': BULB_COLORS[i % 3] }}
-            cx={x}
-            cy={y + 12}
-            rx="5.5"
-            ry="8"
-          />
-        </g>
-      ))}
-    </svg>
-  )
-}
-
-// Section ribbons alternate between these two: a Santa hat on the corner...
+// "Agregar estilo navideño" (Business.christmas): a Santa hat on the corner
+// of each section ribbon
 function SantaHat() {
   return (
     <svg className="kura-santa-hat" viewBox="0 0 60 48" aria-hidden="true" focusable="false">
@@ -68,36 +38,8 @@ function SantaHat() {
   )
 }
 
-// ...or ornaments hanging from the bottom edge, swaying gently
-const ORNAMENTS = [
-  { left: '18%', color: '#b8262c', drop: '0.15em' },
-  { left: '48%', color: '#d9a43b', drop: '0em' },
-  { left: '78%', color: '#b8262c', drop: '0.2em' },
-]
-
-function Ornaments() {
-  return (
-    <span className="kura-ornaments" aria-hidden="true">
-      {ORNAMENTS.map(({ left, color, drop }, i) => (
-        <svg
-          key={left}
-          className="kura-ornament"
-          style={{ left, top: drop, '--i': i }}
-          viewBox="0 0 12 34"
-          focusable="false"
-        >
-          <line x1="6" y1="0" x2="6" y2="15" stroke="#8a7a52" strokeWidth="1" />
-          <rect x="4" y="13.5" width="4" height="3.5" rx="0.6" fill="#d9a43b" />
-          <circle cx="6" cy="23" r="6" fill={color} />
-          <circle cx="4" cy="21" r="1.4" fill="#fff" opacity="0.45" />
-        </svg>
-      ))}
-    </span>
-  )
-}
-
 // "Producto de temporada": big cards on a leaf-green panel above the sections
-function SeasonalBlock({ products, currency, renderAction, christmas }) {
+function SeasonalBlock({ products, currency, renderAction }) {
   if (products.length === 0) return null
   return (
     <section className="kura-seasonal" aria-labelledby="kura-seasonal-title">
@@ -107,7 +49,6 @@ function SeasonalBlock({ products, currency, renderAction, christmas }) {
       <ul className="kura-seasonal-list">
         {products.map((p) => (
           <li key={p._id} className={p.available ? 'kura-seasonal-card' : 'kura-seasonal-card is-sold-out'}>
-            {christmas && <Garland />}
             <span className="kura-seasonal-kicker">★ {t('menu.seasonalKicker')}</span>
             <h3 className="kura-seasonal-name">{p.name}</h3>
             {p.description && <p className="kura-seasonal-desc">{p.description}</p>}
@@ -130,7 +71,7 @@ export default function KuraTheme({ business, renderAction, footer }) {
   const { rootRef, active, goToSection } = useSectionNav(sections, '.kura-section')
 
   return (
-    <div className={business.christmas ? 'kura is-christmas' : 'kura'} ref={rootRef}>
+    <div className="kura" ref={rootRef}>
       <header
         className="kura-header"
         style={{ backgroundImage: `url(${heroUrl})` }}
@@ -158,22 +99,14 @@ export default function KuraTheme({ business, renderAction, footer }) {
         </nav>
       )}
 
-      <SeasonalBlock
-        products={seasonal}
-        currency={business.currency}
-        renderAction={renderAction}
-        christmas={business.christmas}
-      />
+      <SeasonalBlock products={seasonal} currency={business.currency} renderAction={renderAction} />
 
       <main className={business.twoColumns ? 'kura-sheet is-two-col' : 'kura-sheet'}>
         {business.products.length === 0 && <p className="kura-note">{t('menu.emptyMenu')}</p>}
-        {sections.map((s, index) => (
+        {sections.map((s) => (
           <section key={s.id} id={s.id} className="kura-section" aria-labelledby={`${s.id}-title`}>
-            <h2
-              id={`${s.id}-title`}
-              className={business.christmas && index % 2 ? 'kura-ribbon has-ornaments' : 'kura-ribbon'}
-            >
-              {business.christmas && (index % 2 ? <Ornaments /> : <SantaHat />)}
+            <h2 id={`${s.id}-title`} className="kura-ribbon">
+              {business.christmas && <SantaHat />}
               <span>{s.category}</span>
             </h2>
             <ul className="kura-items">
