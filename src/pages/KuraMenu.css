@@ -303,34 +303,8 @@
 }
 
 /* ---------- "Agregar estilo navideño" (Business.christmas) ---------- */
-.is-christmas .kura-seasonal-card {
-  overflow: hidden;
-  padding-top: 4.5rem;
-}
-
-.kura-garland {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  pointer-events: none;
-}
-
-.kura-bulb {
-  fill: var(--c);
-  filter: drop-shadow(0 0 4px var(--c));
-  animation: kura-bulb-cycle 3s steps(1) infinite;
-  animation-delay: calc(var(--k) * -1s);
-}
-
-@keyframes kura-bulb-cycle {
-  0% { fill: #d63c40; }
-  33% { fill: #f0c14b; }
-  66% { fill: #fbf6e4; }
-}
-
-/* Section decorations alternate: Santa hat / hanging ornaments. Sized in em
-   so they follow the ribbon's font size (smaller in two columns) */
+/* A Santa hat on each ribbon's corner, sized in em so it follows the ribbon's
+   font size (smaller in two columns) */
 .kura-santa-hat {
   position: absolute;
   top: -0.85em;
@@ -340,42 +314,6 @@
   transform: rotate(-10deg);
   filter: drop-shadow(0 2px 2px rgba(43, 42, 38, 0.3));
   pointer-events: none;
-}
-
-.kura-ornaments {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  height: 1.2em;
-  pointer-events: none;
-}
-
-.kura-ornament {
-  position: absolute;
-  width: 0.38em;
-  margin-left: -0.19em;
-  transform-origin: 50% 0;
-  animation: kura-ornament-sway calc(2.4s + var(--i) * 0.5s) ease-in-out infinite alternate;
-  animation-delay: calc(var(--i) * -0.8s);
-}
-
-@keyframes kura-ornament-sway {
-  from { transform: rotate(-9deg); }
-  to { transform: rotate(9deg); }
-}
-
-/* Room for the ornaments before the first product (beats the two-column
-   ribbon margin below) */
-.is-christmas .kura-ribbon.has-ornaments {
-  margin-bottom: 1.25em;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .kura-bulb,
-  .kura-ornament {
-    animation: none;
-  }
 }
 
 /* ---------- Sides ---------- */
