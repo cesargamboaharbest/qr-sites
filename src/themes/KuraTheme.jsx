@@ -54,19 +54,45 @@ function Garland() {
   )
 }
 
-// A red bow pinned to the corner of each section's ribbon
-function Bow() {
+// Section ribbons alternate between these two: a Santa hat on the corner...
+function SantaHat() {
   return (
-    <svg className="kura-bow" viewBox="0 0 48 40" aria-hidden="true" focusable="false">
-      <path d="M22 19 L13 38 L18 35.5 L20.5 39.5 L25 21 Z" fill="#a82a2e" />
-      <path d="M26 19 L35 38 L30 35.5 L27.5 39.5 L23 21 Z" fill="#a82a2e" />
-      <path d="M24 18 C14 3 1 5 3.5 15.5 C5.5 24 16 22.5 24 18 Z" fill="#d63c40" />
-      <path d="M24 18 C34 3 47 5 44.5 15.5 C42.5 24 32 22.5 24 18 Z" fill="#d63c40" />
-      <path d="M22 17 C15 9 8 9 7.5 14" fill="none" stroke="#f08a8c" strokeWidth="1.6" strokeLinecap="round" />
-      <path d="M26 17 C33 9 40 9 40.5 14" fill="none" stroke="#f08a8c" strokeWidth="1.6" strokeLinecap="round" />
-      <rect x="19.5" y="13.5" width="9" height="9.5" rx="2.5" fill="#b8302f" />
-      <circle cx="24" cy="18.2" r="1.6" fill="#f0c14b" />
+    <svg className="kura-santa-hat" viewBox="0 0 60 48" aria-hidden="true" focusable="false">
+      <path
+        d="M7 38 C8 19 21 7 38 6 C47 5.5 54 9 56 16 L51.5 19.5 C48 14 42 14.5 38.5 20 C35 26 33.5 32 33 37 Z"
+        fill="#b8262c"
+      />
+      <circle cx="54" cy="17" r="5.5" fill="#fbf6e4" />
+      <rect x="2" y="33" width="35" height="10" rx="5" fill="#fbf6e4" transform="rotate(-8 19.5 38)" />
     </svg>
+  )
+}
+
+// ...or ornaments hanging from the bottom edge, swaying gently
+const ORNAMENTS = [
+  { left: '18%', color: '#b8262c', drop: '0.15em' },
+  { left: '48%', color: '#d9a43b', drop: '0em' },
+  { left: '78%', color: '#b8262c', drop: '0.2em' },
+]
+
+function Ornaments() {
+  return (
+    <span className="kura-ornaments" aria-hidden="true">
+      {ORNAMENTS.map(({ left, color, drop }, i) => (
+        <svg
+          key={left}
+          className="kura-ornament"
+          style={{ left, top: drop, '--i': i }}
+          viewBox="0 0 12 34"
+          focusable="false"
+        >
+          <line x1="6" y1="0" x2="6" y2="15" stroke="#8a7a52" strokeWidth="1" />
+          <rect x="4" y="13.5" width="4" height="3.5" rx="0.6" fill="#d9a43b" />
+          <circle cx="6" cy="23" r="6" fill={color} />
+          <circle cx="4" cy="21" r="1.4" fill="#fff" opacity="0.45" />
+        </svg>
+      ))}
+    </span>
   )
 }
 
@@ -141,10 +167,13 @@ export default function KuraTheme({ business, renderAction, footer }) {
 
       <main className={business.twoColumns ? 'kura-sheet is-two-col' : 'kura-sheet'}>
         {business.products.length === 0 && <p className="kura-note">{t('menu.emptyMenu')}</p>}
-        {sections.map((s) => (
+        {sections.map((s, index) => (
           <section key={s.id} id={s.id} className="kura-section" aria-labelledby={`${s.id}-title`}>
-            <h2 id={`${s.id}-title`} className="kura-ribbon">
-              {business.christmas && <Bow />}
+            <h2
+              id={`${s.id}-title`}
+              className={business.christmas && index % 2 ? 'kura-ribbon has-ornaments' : 'kura-ribbon'}
+            >
+              {business.christmas && (index % 2 ? <Ornaments /> : <SantaHat />)}
               <span>{s.category}</span>
             </h2>
             <ul className="kura-items">
