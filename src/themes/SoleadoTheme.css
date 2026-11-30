@@ -223,24 +223,33 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.5rem clamp(0.75rem, 5vw, 4.5rem);
+  gap: 1.25rem clamp(0.75rem, 5vw, 4.5rem);
   margin: 0;
   padding: 1rem 0 0;
   list-style: none;
 }
 
 .sol-plate {
+  --plate-w: clamp(10rem, 42vw, 15rem);
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: clamp(9.5rem, 42vw, 15rem);
+  width: var(--plate-w);
+}
+
+/* Room above the photo for the arched name */
+.sol-plate-photo {
+  position: relative;
+  width: 100%;
+  margin-top: calc(var(--plate-w) * 0.16);
 }
 
 .sol-plate-label {
-  display: block;
-  width: 112%;
-  margin-bottom: -6%;
+  position: absolute;
+  inset: -15%;
+  z-index: 3;
   overflow: visible;
+  pointer-events: none;
 }
 
 .sol-plate-label text {
@@ -248,7 +257,7 @@
   font-family: 'Montserrat', system-ui, sans-serif;
   font-size: 17px;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 
