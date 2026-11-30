@@ -1,48 +1,64 @@
-/* "Soleado" theme */
+/* "Soleado" theme, after Coco Víquez's printed menu */
 .sol {
-  --sol-yellow: #f9cb45;
-  --sol-yellow-d: #f2bb24;
-  --sol-ink: #2b2d2f;
-  --sol-soft: #4a4335;
-  --sol-line: rgba(43, 45, 47, 0.14);
-  /* Section header colours, in turn */
-  --sol-c1: #5b4fa3;
-  --sol-c2: #e67e22;
-  --sol-c3: #0b4f63;
-  --sol-c4: #a63f22;
-  --sol-c5: #1a7a99;
+  --sol-yellow: #fcd25c;
+  --sol-gold: #f5c21b;
+  --sol-cream: #fff4cf;
+  --sol-brown: #4a2e17;
+  --sol-brown-soft: #5e4c3e;
+  --sol-ink: #2a1a0e;
+  --sol-teal: #12808f;
+  --sol-teal-bright: #1aa3b8;
+  --sol-line: rgba(74, 46, 23, 0.16);
+  /* Section header colours, in turn, as on the printed menu */
+  --sol-c1: #e3800f;
+  --sol-c2: #2589b5;
+  --sol-c3: #12505f;
+  --sol-c4: #74a020;
+  --sol-c5: #6a2c91;
+  --sol-c6: #2e2a6e;
+  --sol-c7: #a8401c;
+  --sol-c8: #3f9a4a;
   position: relative;
   min-height: 100vh;
   overflow: hidden;
-  background: var(--sol-yellow);
+  /* Watercolour wash; each tile fades to the base colour at its edges so the
+     repeat has no seam */
+  background:
+    radial-gradient(ellipse 60% 30% at 18% 12%, rgba(255, 246, 190, 0.85), transparent 70%),
+    radial-gradient(ellipse 45% 25% at 88% 32%, rgba(244, 166, 46, 0.4), transparent 70%),
+    radial-gradient(ellipse 55% 28% at 28% 62%, rgba(255, 236, 150, 0.7), transparent 70%),
+    radial-gradient(ellipse 50% 22% at 78% 86%, rgba(242, 160, 50, 0.35), transparent 70%),
+    var(--sol-yellow);
+  background-size: 100% 70rem;
   color: var(--sol-ink);
   font-family: 'Montserrat', system-ui, sans-serif;
 }
 
-/* Charcoal quarter circles in the top corners, as on the printed menu */
-.sol::before,
-.sol::after {
-  content: '';
+/* Palm fronds in the top corners */
+.sol-frond {
   position: absolute;
-  top: calc(clamp(4rem, 14vw, 7rem) / -2);
-  width: clamp(4rem, 14vw, 7rem);
-  aspect-ratio: 1;
-  border: clamp(1.1rem, 3.5vw, 1.9rem) solid var(--sol-ink);
-  border-radius: 50%;
+  top: clamp(-2.5rem, -4vw, -1rem);
+  z-index: 0;
+  width: clamp(8rem, 34vw, 19rem);
+  height: auto;
+  color: #3f8a2c;
   pointer-events: none;
+  filter: drop-shadow(0 6px 6px rgba(74, 46, 23, 0.18));
 }
 
-.sol::before {
-  left: calc(clamp(4rem, 14vw, 7rem) / -2);
+.sol-frond.is-left {
+  left: clamp(-3rem, -5vw, -1rem);
 }
 
-.sol::after {
-  right: calc(clamp(4rem, 14vw, 7rem) / -2);
+.sol-frond.is-right {
+  right: clamp(-3rem, -5vw, -1rem);
+  transform: scaleX(-1) rotate(-8deg);
 }
 
 /* ---------- Header ---------- */
 .sol-hero {
   position: relative;
+  z-index: 1;
   max-width: 48rem;
   margin: 0 auto;
   padding: clamp(2.25rem, 8vw, 3.5rem) 1.25rem 1.5rem;
@@ -51,14 +67,16 @@
 
 .sol-kicker {
   margin: 0 0 0.3rem;
-  font-size: clamp(0.8rem, 2.6vw, 1rem);
+  color: var(--sol-ink);
+  font-size: clamp(0.85rem, 2.8vw, 1.1rem);
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
 }
 
 .sol-name {
   margin: 0;
+  color: var(--sol-brown);
   font-size: clamp(2.2rem, 10vw, 4rem);
   font-weight: 700;
   line-height: 1.02;
@@ -72,20 +90,26 @@
 
 .sol-logo img {
   display: block;
-  width: min(100%, 22rem);
+  width: min(100%, 24rem);
   height: auto;
   margin: 0 auto;
+  filter: drop-shadow(0 8px 10px rgba(74, 46, 23, 0.25));
 }
 
 .sol-band {
-  margin: 0.9rem 0 0;
-  font-size: clamp(0.8rem, 2.6vw, 0.95rem);
-  font-weight: 500;
-  line-height: 1.55;
+  max-width: 34rem;
+  margin: 1rem auto 0;
+  padding-bottom: 0.9rem;
+  border-bottom: 2px solid var(--sol-brown-soft);
+  color: var(--sol-brown);
+  font-family: 'Roboto Slab', Rockwell, Georgia, serif;
+  font-size: clamp(0.85rem, 2.8vw, 1rem);
+  font-weight: 700;
+  line-height: 1.5;
   white-space: pre-line;
 }
 
-/* ---------- Three round photos over a charcoal stripe ---------- */
+/* ---------- Three round photos over a brown band ---------- */
 .sol-photos {
   position: relative;
   display: flex;
@@ -99,7 +123,7 @@
   position: absolute;
   inset: 32% 0 auto;
   height: 28%;
-  background: var(--sol-ink);
+  background: var(--sol-brown);
 }
 
 .sol-photo {
@@ -108,10 +132,13 @@
   flex: none;
   width: clamp(6.5rem, 30vw, 13rem);
   aspect-ratio: 1;
+  border: clamp(4px, 1.2vw, 7px) solid var(--sol-cream);
   border-radius: 50%;
   object-fit: cover;
   background: color-mix(in srgb, #fff 45%, var(--sol-yellow));
-  box-shadow: 0 14px 28px -16px rgba(0, 0, 0, 0.55);
+  outline: 3px solid var(--sol-gold);
+  outline-offset: clamp(-12px, -2.4vw, -7px);
+  box-shadow: 0 14px 28px -14px rgba(42, 26, 14, 0.6);
 }
 
 .sol-photos .sol-photo {
@@ -126,8 +153,10 @@
 .sol-photo.is-placeholder {
   display: grid;
   place-items: center;
-  border: 3px dashed rgba(43, 45, 47, 0.45);
-  color: rgba(43, 45, 47, 0.5);
+  border-style: dashed;
+  border-color: rgba(74, 46, 23, 0.45);
+  outline: 0;
+  color: rgba(74, 46, 23, 0.5);
 }
 
 .sol-photo.is-placeholder svg {
@@ -159,9 +188,9 @@
 .sol-nav a {
   display: block;
   padding: 0.45rem 0.95rem;
-  border: 2px solid var(--sol-ink);
+  border: 2px solid var(--sol-brown);
   border-radius: 999px;
-  color: var(--sol-ink);
+  color: var(--sol-brown);
   font-size: 0.8rem;
   font-weight: 700;
   text-decoration: none;
@@ -171,8 +200,8 @@
 }
 
 .sol-nav a.is-active {
-  background: var(--sol-ink);
-  color: var(--sol-yellow);
+  background: var(--sol-brown);
+  color: var(--sol-gold);
 }
 
 /* ---------- Sections ---------- */
@@ -194,21 +223,24 @@
 .sol-title span {
   display: block;
   padding: 0.6rem 1rem;
-  border-radius: 0.4rem;
+  border-radius: 0.3rem;
   background: var(--sol-c1);
   color: #fff;
-  font-size: clamp(1.05rem, 4vw, 1.35rem);
+  font-size: clamp(1rem, 3.8vw, 1.25rem);
   font-weight: 700;
   letter-spacing: 0.02em;
   text-align: center;
   text-transform: uppercase;
-  box-shadow: 0 6px 14px -10px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 6px 14px -10px rgba(42, 26, 14, 0.7);
 }
 
-.sol-section:nth-of-type(5n + 2) .sol-title span { background: var(--sol-c2); }
-.sol-section:nth-of-type(5n + 3) .sol-title span { background: var(--sol-c3); }
-.sol-section:nth-of-type(5n + 4) .sol-title span { background: var(--sol-c4); }
-.sol-section:nth-of-type(5n + 5) .sol-title span { background: var(--sol-c5); }
+.sol-section:nth-of-type(8n + 2) .sol-title span { background: var(--sol-c2); }
+.sol-section:nth-of-type(8n + 3) .sol-title span { background: var(--sol-c3); }
+.sol-section:nth-of-type(8n + 4) .sol-title span { background: var(--sol-c4); }
+.sol-section:nth-of-type(8n + 5) .sol-title span { background: var(--sol-c5); }
+.sol-section:nth-of-type(8n + 6) .sol-title span { background: var(--sol-c6); }
+.sol-section:nth-of-type(8n + 7) .sol-title span { background: var(--sol-c7); }
+.sol-section:nth-of-type(8n + 8) .sol-title span { background: var(--sol-c8); }
 
 .sol-list {
   display: grid;
@@ -238,25 +270,26 @@
 
 .sol-item-name {
   margin: 0;
+  color: var(--sol-ink);
   font-size: 0.95rem;
   font-weight: 700;
   line-height: 1.3;
-  text-transform: uppercase;
 }
 
 .sol-item-desc {
-  margin: 0.2rem 0 0;
-  color: var(--sol-soft);
-  font-size: 0.82rem;
-  font-style: italic;
+  margin: 0.15rem 0 0;
+  color: var(--sol-teal);
+  font-size: 0.84rem;
+  font-weight: 500;
   line-height: 1.45;
   white-space: pre-line;
 }
 
 .sol-price {
   margin: 0;
+  color: var(--sol-ink);
   font-size: 0.95rem;
-  font-weight: 600;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -275,13 +308,13 @@
   margin: 0.35rem 0 0;
   padding: 0.12rem 0.6rem;
   border-radius: 999px;
-  background: var(--sol-ink);
-  color: var(--sol-yellow);
+  background: var(--sol-brown);
+  color: var(--sol-gold);
   font-size: 0.7rem;
   font-weight: 700;
 }
 
-/* ---------- "Producto de temporada" ---------- */
+/* ---------- "Producto de temporada": the printed menu's teal info boxes ---------- */
 .sol-seasonal {
   max-width: 48rem;
   margin: 0 auto;
@@ -291,40 +324,53 @@
 .sol-seasonal-list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-  gap: 1rem;
+  gap: 1.5rem 1rem;
   margin: 0;
-  padding: 0;
+  padding: 1rem 0 0;
   list-style: none;
 }
 
 .sol-seasonal-card {
-  padding: 1.5rem;
-  border-radius: 1rem;
-  background: var(--sol-ink);
-  color: #fff;
+  position: relative;
+  padding: 1.6rem 1.4rem 1.4rem;
+  border: 4px solid var(--sol-teal-bright);
+  border-radius: 0 1.1rem 1.1rem 1.1rem;
+  background: var(--sol-cream);
+  color: var(--sol-ink);
+  text-align: center;
+  box-shadow: 0 10px 22px -16px rgba(42, 26, 14, 0.6);
 }
 
+/* Teal tab on the top edge */
 .sol-seasonal-kicker {
+  position: absolute;
+  top: -1.05rem;
+  left: -4px;
   margin: 0;
-  color: var(--sol-yellow);
-  font-size: 0.72rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 0.5rem 0.5rem 0 0;
+  background: var(--sol-teal-bright);
+  color: #fff;
+  font-size: 0.7rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
 .sol-seasonal-name {
-  margin: 0.5rem 0 0;
-  font-size: clamp(1.4rem, 5vw, 1.8rem);
+  margin: 0.2rem 0 0;
+  color: var(--sol-brown);
+  font-size: clamp(1.3rem, 5vw, 1.65rem);
   font-weight: 700;
   line-height: 1.15;
   text-transform: uppercase;
 }
 
 .sol-seasonal-desc {
-  margin: 0.4rem 0 0;
-  color: #e6e1d4;
+  margin: 0.45rem 0 0;
+  color: var(--sol-teal);
   font-size: 0.88rem;
+  font-weight: 500;
   line-height: 1.5;
   white-space: pre-line;
 }
@@ -332,10 +378,11 @@
 .sol-seasonal-price {
   display: inline-block;
   margin: 0.9rem 0 0;
-  padding: 0.35rem 1rem;
-  border-radius: 999px;
-  background: var(--sol-yellow);
-  color: var(--sol-ink);
+  padding: 0.4rem 1.2rem;
+  border-radius: 0.8rem;
+  background: var(--sol-brown);
+  color: var(--sol-gold);
+  font-size: 1.15rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
@@ -347,8 +394,7 @@
 .sol-seasonal-card .sol-sold-out {
   display: block;
   width: fit-content;
-  background: var(--sol-yellow);
-  color: var(--sol-ink);
+  margin-inline: auto;
 }
 
 .sol-empty {
@@ -356,7 +402,7 @@
   text-align: center;
 }
 
-/* ---------- Photo strip at the end, under a charcoal wave ---------- */
+/* ---------- Photo strip at the end, under a brown arc ---------- */
 .sol-footer-photos {
   position: relative;
   display: flex;
@@ -371,17 +417,12 @@
   position: absolute;
   inset: 0 -10% auto;
   height: 5rem;
-  border-top: clamp(0.9rem, 3vw, 1.4rem) solid var(--sol-ink);
+  border-top: clamp(0.9rem, 3vw, 1.4rem) solid var(--sol-brown);
   border-radius: 50% 50% 0 0 / 100% 100% 0 0;
 }
 
 .sol-footer-photos .sol-photo {
   width: clamp(5.5rem, 27vw, 11rem);
-  border: 4px solid var(--sol-ink);
-}
-
-.sol-footer-photos .sol-photo.is-placeholder {
-  border-style: dashed;
 }
 
 /* ---------- Two columns on every screen (Business.twoColumns) ---------- */
