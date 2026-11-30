@@ -209,15 +209,19 @@ function Buffet({ brand, products, currency, renderAction }) {
         {products.map((p, i) => (
           <li key={p._id} className={p.available ? 'sol-plate' : 'sol-plate is-sold-out'}>
             <h3 className="sol-sr">{p.name}</h3>
-            <svg className="sol-plate-label" viewBox="0 0 220 74" aria-hidden="true">
-              <path id={`sol-arc-${p._id}`} d="M14 72A98 98 0 0 1 206 72" fill="none" />
-              <text>
-                <textPath href={`#sol-arc-${p._id}`} startOffset="50%" textAnchor="middle">
-                  {p.name}
-                </textPath>
-              </text>
-            </svg>
-            <Photo src={brand.buffet.photos[i]} />
+            <div className="sol-plate-photo">
+              <Photo src={brand.buffet.photos[i]} />
+              {/* The name on an arc around the top of the photo: the SVG is
+                  1.3× the photo, centred on it, so the photo's radius is 100 */}
+              <svg className="sol-plate-label" viewBox="0 0 260 260" aria-hidden="true">
+                <path id={`sol-arc-${p._id}`} d="M28.5 93.1A108 108 0 0 1 231.5 93.1" fill="none" />
+                <text>
+                  <textPath href={`#sol-arc-${p._id}`} startOffset="50%" textAnchor="middle">
+                    {p.name}
+                  </textPath>
+                </text>
+              </svg>
+            </div>
             <p className="sol-plate-price">{formatPrice(p.price, currency)}</p>
             {!p.available && <p className="sol-sold-out">{t('menu.soldOut')}</p>}
             {renderAction?.(p)}
