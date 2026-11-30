@@ -1,6 +1,7 @@
-// "Soleado" read-only menu: bright yellow page with charcoal corner shapes, a
-// charcoal stripe behind three round food photos, coloured pill headers for
-// each section and bold uppercase dishes with the price on the right.
+// "Soleado" read-only menu, after Coco Víquez's printed menu: watercolour
+// yellow page with palm fronds in the top corners, a brown band behind three
+// gold-ringed food photos, coloured block headers for each section, bold dishes
+// with a teal description and the price on the right.
 // The cart version is `.pm--soleado` in pages/PublicMenu.css.
 import { t } from '../i18n/index.js'
 import { formatPrice } from '../utils/format.js'
@@ -23,6 +24,40 @@ const PHOTOS = {
     `${FOOD}WhatsApp%20Image%202026-04-05%20at%2022.08.10.jpeg`,
     `${FOOD}WhatsApp%20Image%202026-04-05%20at%2022.08.10%20(2).jpeg`,
   ],
+}
+
+// A palm frond for the top corners: leaflets along a curved stem, longest in
+// the middle. The right one is mirrored in CSS.
+const FROND = (() => {
+  const at = (t) => {
+    const u = 1 - t
+    return [2 * u * t * 150 + t * t * 300, 2 * u * t * 10 + t * t * 190]
+  }
+  const leaves = []
+  for (let i = 1; i <= 26; i++) {
+    const t = i / 27
+    const [x, y] = at(t)
+    const [x2, y2] = at(t + 0.01)
+    const len = Math.hypot(x2 - x, y2 - y)
+    const [tx, ty] = [(x2 - x) / len, (y2 - y) / len]
+    const size = 20 + 70 * Math.sin(Math.PI * t) * (1 - t * 0.35)
+    for (const side of [1, -1]) {
+      // the normal on this side, swept forward along the stem
+      const nx = -ty * side * 0.8 + tx * 0.6
+      const ny = tx * side * 0.8 + ty * 0.6
+      leaves.push(`M${x.toFixed(1)} ${y.toFixed(1)}q${(nx * size * 0.5 + tx * 8).toFixed(1)} ${(ny * size * 0.5 + ty * 8).toFixed(1)} ${(nx * size).toFixed(1)} ${(ny * size + 6).toFixed(1)}`)
+    }
+  }
+  return leaves.join('')
+})()
+
+function Frond({ className }) {
+  return (
+    <svg className={`sol-frond ${className}`} viewBox="-40 -60 380 330" aria-hidden="true">
+      <path d={FROND} fill="none" stroke="currentColor" strokeWidth="7" strokeLinecap="round" />
+      <path d="M0 0Q150 10 300 190" fill="none" stroke="#4f6b1f" strokeWidth="4" strokeLinecap="round" />
+    </svg>
+  )
 }
 
 function Photo({ src, className }) {
@@ -71,6 +106,8 @@ export default function SoleadoTheme({ business, renderAction, footer }) {
 
   return (
     <div className="sol" ref={rootRef}>
+      <Frond className="is-left" />
+      <Frond className="is-right" />
       <header className="sol-hero">
         <p className="sol-kicker">{t('menu.ourMenu')}</p>
         {PHOTOS.logo ? (
